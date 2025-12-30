@@ -1,0 +1,95 @@
+.wp-airagchat {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  max-width: 720px;
+  padding: 12px;
+}
+
+.wp-airagchat__messages {
+  height: 320px;
+  overflow: auto;
+  padding: 8px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+.wp-airagchat__form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.wp-airagchat__promo {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-size: 13px;
+  color: #333;
+}
+
+.wp-airagchat__promo-title {
+  margin-bottom: 6px;
+}
+
+.wp-airagchat__promo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wp-airagchat__promo-links a {
+  color: #0b5fff;
+  text-decoration: none;
+}
+
+.wp-airagchat__promo-links a:hover {
+  text-decoration: underline;
+}
+
+.wp-airagchat__input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.wp-airagchat__button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+
+.wp-airagchat__msg {
+  display: flex;
+  margin: 8px 0;
+}
+
+.wp-airagchat__msg--user {
+  justify-content: flex-end;
+}
+
+.wp-airagchat__msg--assistant {
+  justify-content: flex-start;
+}
+
+.wp-airagchat__bubble {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  line-height: 1.3;
+  white-space: pre-wrap;
+}
+
+.wp-airagchat__msg--user .wp-airagchat__bubble {
+  background: #0b5fff;
+  color: #fff;
+}
+
+.wp-airagchat__msg--assistant .wp-airagchat__bubble {
+  background: #fff;
+  border: 1px solid #eee;
+}

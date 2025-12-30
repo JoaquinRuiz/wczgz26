@@ -1,0 +1,53 @@
+version: '3'
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: unless-stopped
+
+  wordpress:
+    image: wordpress:6.6-php8.2-apache
+    depends_on:
+      - db
+      - qdrant
+      - ollama
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-ai-rag-chat:/var/www/html/wp-content/plugins/wp-ai-rag-chat
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434" # Puerto estándar de Ollama
+    volumes:
+      - ./ollama_data:/root/.ollama
+    # Comando para asegurarnos de que el contenedor no muera
+    tty: true 
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  wp_data:
+  qdrant_data:

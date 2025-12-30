@@ -1,0 +1,16 @@
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Docker / local data
+ollama_data/
+
+# WordPress data (mounted volume can create local artifacts depending on setup)
+wp_data/
+
+# Qdrant persisted storage
+qdrant_data/
+
+# Logs
+*.log
